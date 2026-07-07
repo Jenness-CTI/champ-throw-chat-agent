@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ask Champ Throw about interactive axe throwing systems, lane planning, games, pricing, and installation." />
+  <title>Champ Throw Interactive Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="stage" aria-label="Champ Throw interactive assistant">
+    <div class="hero" id="hero">
+      <img class="hero-image" src="/assets/champ-throw-hero.png" alt="Champ Throw interactive target cabinet" />
+
+      <section class="cabinet-chat" aria-label="Champ Throw chat assistant">
+        <div class="chat-shell" id="chatShell">
+          <header class="chat-header">
+            <div>
+              <p class="eyebrow">CHAMP THROW</p>
+              <h1>Ask our lane expert</h1>
+            </div>
+            <button class="icon-button" id="expandButton" type="button" aria-label="Expand chat" title="Expand chat">↗</button>
+          </header>
+
+          <div class="messages" id="messages" aria-live="polite">
+            <article class="message assistant">
+              <div class="bubble">
+                Hi! Ask me about games, pricing, lane dimensions, wood, DIY setups, turnkey lanes, or anything else you are planning.
+              </div>
+            </article>
+          </div>
+
+          <div class="quick-prompts" id="quickPrompts" aria-label="Suggested questions">
+            <button type="button" data-prompt="How much does a Champ Throw system cost?">Pricing</button>
+            <button type="button" data-prompt="How much space do I need for one lane?">Lane size</button>
+            <button type="button" data-prompt="What games and throwables are available?">Games</button>
+            <button type="button" data-prompt="What wood should I use for the targets?">Wood</button>
+          </div>
+
+          <form class="composer" id="chatForm">
+            <label class="sr-only" for="messageInput">Ask a question</label>
+            <textarea id="messageInput" rows="1" maxlength="1200" placeholder="Ask Champ Throw..." required></textarea>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message">➜</button>
+          </form>
+        </div>
+      </section>
+
+      <a class="mobile-contact" href="https://meetings.hubspot.com/jnesselhaus" target="_blank" rel="noreferrer">Talk with Jennifer</a>
+    </div>
+  </main>
+
+  <div class="expanded-backdrop" id="expandedBackdrop" hidden>
+    <div class="expanded-panel" role="dialog" aria-modal="true" aria-label="Expanded Champ Throw chat">
+      <button class="close-button" id="closeButton" type="button" aria-label="Close expanded chat">×</button>
+      <div id="expandedMount"></div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
